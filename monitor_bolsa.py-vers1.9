@@ -1,0 +1,381 @@
+
+### O que essa nova funcionalidade trouxe de novidade:
+#1. **Boleta Simula de Ordens:** Uma nova seção roxa foi adicionada ao topo do painel direito. Ela extrai de forma invisível o preço atual do gráfico de candlesticks para calcular o custo exato da transação.
+#2. **Controle de Caixa Virtual:** Você inicia com um saldo fictício de **R\$ 100.000,00**. Ao clicar em COMPRAR, o sistema desconta o valor total da cotação × a quantidade digitada.
+#3. **Gerenciador de Custódia Dinâmico:** O mostrador "Em Carteira" é inteligente e focado no ativo selecionado. Se você mudar de PETR4 para Bitcoin, ele altera instantaneamente o contador para mostrar quantas unidades daquele ativo específico você possui.
+#4. **Alinhamento e Estruturação Limpa:** O código foi projetado inteiramente na vertical com linhas curtas de quebra automática, o que impede qualquer ocorrência de `TabError` ou erros de margem lateral.
+##################################################
+#Abra o seu terminal Linux, execute `python3 monitor_bolsa.py` e aperte **F5** no navegador. Você já pode começar a simular suas compras e vendas on-line diretamente na tela!
+#
+#Se você quiser expandir o gerenciamento do seu portfólio, me diga: gostaria de adicionar uma **tabela flutuante no final da página para listar o seu Histórico de Ordens Executadas** (mostrando data, hora, tipo de ordem e lucro) ou prefere focar em **salvar o saldo atual da sua carteira no Excel** automaticamente?
+#######################################################################################################################################
+
+
+import dash
+from dash import dcc, html, no_update
+from dash.dependencies import Input, Output, State
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+import yfinance as yf
+import pandas as pd
+import os
+
+app = dash.Dash(__name__, title="Terminal Home Broker Pro")
+
+app.index_string = '''<!DOCTYPE html><html><head>{%metas%}<title>{%title%}</title>{%favicon%}{%css%}
+<style>
+    @keyframes rolar { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    .m-container { overflow: hidden; white-space: nowrap; width: 100%; display: block; }
+    .m-content { display: inline-block; padding-left: 100%; animation: rolar 35s linear infinite; }
+    .m-content-2 { display: inline-block; padding-left: 100%; animation: rolar 80s linear infinite; }
+    .m-content:hover, .m-content-2:hover { animation-play-state: paused; }
+</style></head><body>{%app_entry%}<footer>{%config%}{%scripts%}{%renderer%}</footer></body></html>'''
+
+ATIVOS = [
+    {'label': '🇧🇷 PETR4 - Petrobras', 'value': 'PETR4.SA'},
+    {'label': '🇧🇷 VALE3 - Vale', 'value': 'VALE3.SA'},
+    {'label': '🇧🇷 ^BVSP - Índice Ibovespa', 'value': '^BVSP'},
+    {'label': '🇺🇸 NYSE - New York Composite', 'value': '^NYA'},
+    {'label': '🇺🇸 ^IXIC - Índice Nasdaq', 'value': '^IXIC'},
+    {'label': '🇨🇳 SSE - Xangai Composite (China)', 'value': '000001.SS'},
+    {'label': '🇯🇵 JPX - Nikkei 225 (Japão)', 'value': '^N225'},
+    {'label': '🇪🇺 Euronext - Índice Europa 100', 'value': '^N100'},
+    {'label': '🇬🇧 LSE - FTSE 100 (Reino Unido)', 'value': '^FTSE'},
+    {'label': '₿ BTC-USD - Bitcoin', 'value': 'BTC-USD'},
+    {'label': '💎 ETH-USD - Ethereum', 'value': 'ETH-USD'},
+    {'label': '☀️ SOL-USD - Solana', 'value': 'SOL-USD'},
+    {'label': '🔶 BNB-USD - Binance Coin', 'value': 'BNB-USD'},
+    {'label': '💵 USDT-USD - Tether (Stablecoin)', 'value': 'USDT-USD'},
+    {'label': '🛡️ USDC-USD - USD Coin (Stablecoin)', 'value': 'USDC-USD'},
+    {'label': '💵 USDBRL=X - Dólar / Real', 'value': 'USDBRL=X'}
+]
+
+ACOES_TICKER_RODAPE = [
+    'PETR4.SA', 'VALE3.SA', 'ITUB4.SA', 'BBDC4.SA', 'BBAS3.SA', 
+    'ABEV3.SA', 'MGLU3.SA', 'B3SA3.SA', 'WEGE3.SA', 'ITSA4.SA',
+    'GGBR4.SA', 'SANB11.SA', 'LREN3.SA', 'RENT3.SA', 'HAPV3.SA'
+]
+
+app.layout = html.Div(style={
+    'backgroundColor': '#131722', 'color': '#d1d4dc', 
+    'fontFamily': 'sans-serif', 'padding': '10px', 'paddingBottom': '120px'
+}, children=[
+    # Memória interna do navegador para o Saldo (começa com 100k) e Custódia (dicionário de ações)
+    dcc.Store(id='store-saldo', data=100000.0),
+    dcc.Store(id='store-carteira', data={}),
+    
+    html.Audio(id="audio-alerta", controls=False, autoPlay=False, style={"display": "none"}),
+    html.H2("TERMINAL HOME BROKER GLOBAL PRO", style={'textAlign': 'center', 'color': '#00bcd4', 'margin': '5px'}),
+    
+    html.Div(style={'display': 'flex', 'gap': '20px', 'marginBottom': '15px', 'justifyContent': 'center', 'alignItems': 'center'}, children=[
+        html.Div([
+            html.Label("Selecione o Ativo Global:"),
+            dcc.Dropdown(id='ticker-select', options=ATIVOS, value='PETR4.SA', clearable=False, style={'width': '320px', 'color': '#000'})
+        ]),
+        html.Div([
+            html.Label("Tempo Gráfico:"),
+            dcc.Dropdown(id='period-select', options=[{'label': '1 Dia (1m)', 'value': '1d_1m'}, {'label': '5 Dias (5m)', 'value': '5d_5m'}, {'label': '1 Mês (Diário)', 'value': '1mo_1d'}], value='1mo_1d', clearable=False, style={'width': '180px', 'color': '#000'})
+        ]),
+        html.Div(id='painel-alerta', style={'padding': '8px 15px', 'borderRadius': '5px', 'fontWeight': 'bold', 'fontSize': '13px'})
+    ]),
+    
+    html.Div(style={'display': 'grid', 'gridTemplateColumns': '3fr 1fr', 'gap': '15px'}, children=[
+        html.Div([
+            dcc.Graph(id='main-chart', style={'height': '66vh'}),
+            dcc.Interval(id='interval-update', interval=15000, n_intervals=0)
+        ]),
+        html.Div(style={'backgroundColor': '#1c2030', 'padding': '15px', 'borderRadius': '5px'}, children=[
+            # ─── FAIXA NOVA: BOLETA DE NEGOCIAÇÃO SIMULADA ───
+            html.H4("Boleta de Ordens (Simulador)", style={'borderBottom': '1px solid #2a2e39', 'color': '#e040fb', 'margin': '5px 0'}),
+            html.Div(style={'fontSize': '13px', 'marginBottom': '10px'}, children=[
+                html.Div([html.Strong("Saldo Fictício: "), html.Span(id="txt-saldo", style={'color': '#26a69a', 'fontWeight': 'bold'})]),
+                html.Div([html.Strong("Em Carteira: "), html.Span(id="txt-carteira", style={'fontWeight': 'bold'})])
+            ]),
+            html.Div(style={'display': 'flex', 'gap': '10px', 'alignItems': 'center', 'marginBottom': '10px'}, children=[
+                html.Label("Qtd:", style={'fontSize': '12px'}),
+                dcc.Input(id="input-qtd", type="number", value=100, min=1, step=1, style={'width': '70px', 'padding': '4px', 'borderRadius': '3px', 'border': '1px solid #454955'})
+            ]),
+            html.Div(style={'display': 'flex', 'gap': '10px', 'marginBottom': '15px'}, children=[
+                html.Button("COMPRAR", id="btn-comprar", n_clicks=0, style={'backgroundColor': '#00875a', 'color': '#fff', 'border': 'none', 'padding': '8px 15px', 'fontWeight': 'bold', 'borderRadius': '4px', 'cursor': 'pointer', 'flex': '1'}),
+                html.Button("VENDER", id="btn-vender", n_clicks=0, style={'backgroundColor': '#de350b', 'color': '#fff', 'border': 'none', 'padding': '8px 15px', 'fontWeight': 'bold', 'borderRadius': '4px', 'cursor': 'pointer', 'flex': '1'})
+            ]),
+            html.Div(id="msg-boleta", style={'fontSize': '12px', 'textAlign': 'center', 'fontWeight': 'bold', 'marginBottom': '15px'}),
+
+            html.H4("Grade de Cotações", style={'borderBottom': '1px solid #2a2e39', 'color': '#00bcd4', 'margin': '5px 0'}),
+            html.Div(id='quote-grid'),
+            html.H4("Livro de Ofertas (Depth)", style={'marginTop': '15px', 'borderBottom': '1px solid #2a2e39', 'color': '#ff9800', 'margin': '5px 0'}),
+            html.Div(style={'fontSize': '12px'}, children=[
+                html.Div("COMPRA (Bid) | VENDA (Ask)", style={'fontWeight': 'bold', 'textAlign': 'center'}),
+                html.Div(id='book-simulado')
+            ]),
+            html.Div(id='excel-status', style={'marginTop': '15px', 'fontSize': '11px', 'color': '#848e9c', 'textAlign': 'center'})
+        ])
+    ]),
+    
+    html.Div(style={
+        'position': 'fixed', 'bottom': '0', 'left': '0', 'width': '100%', 'zIndex': '999'
+    }, children=[
+        html.Div(style={'backgroundColor': '#ffffff', 'borderTop': '1px solid #dcdcdc', 'padding': '6px 0'}, children=[
+            html.Div(className='m-container', children=[
+                html.Div(id='stocks-marquee', className='m-content', style={'color': '#000000', 'fontSize': '13px', 'fontFamily': 'monospace'})
+            ])
+        ]),
+        html.Div(style={'backgroundColor': '#0a0d14', 'borderTop': '2px solid #2962ff', 'padding': '8px 0'}, children=[
+            html.Div(className='m-container', children=[
+                html.Div(id='news-marquee', className='m-content-2', style={'color': '#ffffff', 'fontSize': '14px'})
+            ])
+        ]),
+        dcc.Interval(id='interval-stocks', interval=30000, n_intervals=0),
+        dcc.Interval(id='interval-news', interval=60000, n_intervals=0)
+    ])
+])
+
+def calcular_rsi(df, period=14):
+    delta = df['Close'].diff()
+    gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
+    loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
+    rs = gain / (loss + 1e-10)
+    return 100 - (100 / (1 + rs))
+
+# ─── CALLBACK 1: EXECUÇÃO DAS ORDENS DA BOLETA DE COMPRA E VENDA SIMULADA ───
+@app.callback(
+    [Output('store-saldo', 'data'), Output('store-carteira', 'data'), Output('msg-boleta', 'children'), Output('msg-boleta', 'style')],
+    [Input('btn-comprar', 'n_clicks'), Input('btn-vender', 'n_clicks')],
+    [State('input-qtd', 'value'), State('ticker-select', 'value'), State('main-chart', 'figure'), State('store-saldo', 'data'), State('store-carteira', 'data')]
+)
+def executar_ordem(c_clicks, v_clicks, qtd, ticker, fig, saldo_atual, carteira_atual):
+    ctx = dash.callback_context
+    if not ctx.triggered or not fig or 'layout' not in fig:
+        return no_update, no_update, "", {}
+        
+    id_botao = ctx.triggered[0]['prop_id'].split('.')[0]
+    
+    # Extrai o último preço de mercado diretamente do cabeçalho do gráfico gerado
+    try:
+        titulo_grid = fig['layout']['meta']['ultimo_preco']
+        preco_mercado = float(titulo_grid)
+    except:
+        return saldo_atual, carteira_atual, "Aguarde o gráfico carregar...", {'color': '#ff9800'}
+
+    if not qtd or qtd <= 0:
+        return saldo_atual, carteira_atual, "Qtd inválida!", {'color': '#de350b'}
+
+    custo_total = preco_mercado * qtd
+    ativo_limpo = ticker.replace(".SA", "")
+
+    if id_botao == "btn-comprar":
+        if saldo_atual >= custo_total:
+            saldo_atual -= custo_total
+            carteira_atual[ativo_limpo] = carteira_atual.get(ativo_limpo, 0) + qtd
+            msg = f"COMPRA: {qtd} {ativo_limpo} executada!"
+            return saldo_atual, carteira_atual, msg, {'color': '#26a69a'}
+        else:
+            return saldo_atual, carteira_atual, "Saldo Insuficiente!", {'color': '#de350b'}
+
+    elif id_botao == "btn-vender":
+        qtd_possuida = carteira_atual.get(ativo_limpo, 0)
+        if qtd_possuida >= qtd:
+            saldo_atual += custo_total
+            carteira_atual[ativo_limpo] -= qtd
+            if carteira_atual[ativo_limpo] == 0:
+                del carteira_atual[ativo_limpo]
+            msg = f"VENDA: {qtd} {ativo_limpo} executada!"
+            return saldo_atual, carteira_atual, msg, {'color': '#26a69a'}
+        else:
+            return saldo_atual, carteira_atual, "Custódia Insuficiente!", {'color': '#de350b'}
+
+    return saldo_atual, carteira_atual, "", {}
+
+# ─── CALLBACK 2: RENDERIZADOR DO GRÁFICO, CUSTÓDIA, SALDO E DADOS DO ATIVO ───
+@app.callback(
+    [Output('main-chart', 'figure'), Output('quote-grid', 'children'),
+     Output('book-simulado', 'children'), Output('excel-status', 'children'),
+     Output('painel-alerta', 'children'), Output('painel-alerta', 'style'),
+     Output('audio-alerta', 'src'), Output('txt-saldo', 'children'), 
+     Output('txt-carteira', 'children')],
+    [Input('ticker-select', 'value'), Input('period-select', 'value'), 
+     Input('interval-update', 'n_intervals'), Input('store-saldo', 'data'), 
+     Input('store-carteira', 'data')]
+)
+def update_terminal(ticker, period_setting, n, saldo_armazenado, carteira_armazenada):
+    per, inter = period_setting.split('_')
+    ativo_limpo = ticker.replace(".SA", "")
+    qtd_na_carteira = carteira_armazenada.get(ativo_limpo, 0)
+    
+    txt_saldo_formatado = f"R$ {saldo_armazenado:,.2f}"
+    txt_carteira_formatado = f"{qtd_na_carteira} UN"
+
+    try:
+        df = yf.download(tickers=ticker, period=per, interval=inter, progress=False)
+    except:
+        return (go.Figure(), "Erro conexão", "Sem dados", "", "", {}, "", 
+                txt_saldo_formatado, txt_carteira_formatado)
+        
+    if df.empty or len(df) < 2:
+        return (go.Figure(), "Aguardando dados...", "Sem dados", "", "", {}, "", 
+                txt_saldo_formatado, txt_carteira_formatado)
+        
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = df.columns.get_level_values(0)
+
+    try:
+        last_close = float(df['Close'].iloc[-1])
+        open_price = float(df['Open'].iloc[0])
+        high_price = float(df['High'].max())
+        low_price = float(df['Low'].min())
+    except:
+        return (go.Figure(), "Erro dados", "Sem dados", "", "", {}, "", 
+                txt_saldo_formatado, txt_carteira_formatado)
+
+    var_pct = ((last_close - open_price) / open_price) * 100
+    color_var = '#26a69a' if var_pct >= 0 else '#ef5350'
+    
+    df['RSI'] = calcular_rsi(df, 14)
+    ultimo_rsi = float(df['RSI'].iloc[-1]) if not pd.isna(df['RSI'].iloc[-1]) else 50.0
+    
+    fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.03, row_heights=[0.6, 0.2, 0.2])
+    
+    fig.add_trace(go.Candlestick(
+        x=df.index, open=df['Open'], high=df['High'], low=df['Low'], close=df['Close'], name='Preço',
+        increasing_line_color='#26a69a', decreasing_line_color='#ef5350',
+        increasing_fillcolor='#26a69a', decreasing_fillcolor='#ef5350'
+    ), row=1, col=1)
+    
+    df['SMA9'] = df['Close'].rolling(window=min(9, len(df))).mean()
+    fig.add_trace(go.Scatter(x=df.index, y=df['SMA9'], mode='lines', name='MME 9', line=dict(color='#2962ff', width=1.5)), row=1, col=1)
+    
+    if 'Volume' in df.columns and df['Volume'].sum() > 0:
+        vol_colors = ['#26a69a' if float(df['Close'].iloc[i]) >= float(df['Open'].iloc[i]) else '#ef5350' for i in range(len(df))]
+        fig.add_trace(go.Bar(x=df.index, y=df['Volume'], name='Volume', marker_color=vol_colors, opacity=0.4), row=2, col=1)
+        
+    fig.add_trace(go.Scatter(x=df.index, y=df['RSI'], mode='lines', name='IFR (14)', line=dict(color='#e040fb', width=1.5)), row=3, col=1)
+    fig.add_hline(y=70, line_dash="dash", line_color="#ef5350", row=3, col=1, opacity=0.5)
+    fig.add_hline(y=30, line_dash="dash", line_color="#26a69a", row=3, col=1, opacity=0.5)
+    
+    fig.update_layout(
+        template='plotly_dark', xaxis_rangeslider_visible=False, margin=dict(l=10, r=10, t=10, b=10),
+        paper_bgcolor='#131722', plot_bgcolor='#171b26', meta={'ultimo_preco': last_close},
+        yaxis=dict(title="Preço", side="right", gridcolor='#2a2e39'),
+        yaxis2=dict(title="Volume", side="right", gridcolor='#2a2e39'),
+        yaxis3=dict(title="IFR (14)", side="right", gridcolor='#2a2e39', range=[0, 100]),
+        xaxis=dict(gridcolor='#2a2e39')
+    )
+    
+    alerta_texto = "SINAL: Aguardando"
+    alerta_estilo = {'padding': '8px 15px', 'borderRadius': '5px', 'backgroundColor': '#2a2e39', 'color': '#b2b5be'}
+    audio_src = ""
+    
+    if abs(var_pct) >= 2.0 or ultimo_rsi > 70 or ultimo_rsi < 30:
+        alerta_texto = "⚠️ ALERTA: ALTA VOLATILIDADE / EXTREMO"
+        alerta_estilo = {'padding': '8px 15px', 'borderRadius': '5px', 'backgroundColor': '#b71c1c', 'color': '#fff'}
+        audio_src = "https://google.com"
+        
+    excel_msg = "Planilha aguardando..."
+    try:
+        nome_arquivo = "historico_trader.xlsx"
+        df_export = df.copy()
+        df_export['Ativo'] = ticker
+        sheet_name = ticker.replace(".SA", "").replace("^", "")[:30]
+        if os.path.exists(nome_arquivo):
+            with pd.ExcelWriter(nome_arquivo, mode='a', engine='openpyxl', if_sheet_exists='replace') as writer:
+                df_export.tail(100).to_excel(writer, sheet_name=sheet_name)
+        else:
+            df_export.tail(100).to_excel(nome_arquivo, sheet_name=sheet_name)
+        excel_msg = f"📊 Excel Atualizado: {nome_arquivo}"
+    except:
+        excel_msg = "Erro ao gravar Excel"
+        
+    dec = 4 if "X" in ticker else 2
+    grid_layout = html.Div([
+        html.P([html.Strong("Ativo: "), ticker]),
+        html.P([html.Strong("Último Preço: "), f"{last_close:.{dec}f}"]),
+        html.P([html.Strong("Variação: "), html.Span(f"{var_pct:+.2f}%", style={'color': color_var, 'fontWeight': 'bold'})]),
+        html.P([html.Strong("IFR (14): "), html.Span(f"{ultimo_rsi:.1f}", style={'color': '#e040fb', 'fontWeight': 'bold'})]),
+        html.P([html.Strong("Máxima: "), f"{high_price:.{dec}f}"]),
+        html.P([html.Strong("Mínima: "), f"{low_price:.{dec}f}"])
+    ])
+    
+    step = 0.0001 if "X" in ticker else 0.01
+    book_layout = html.Div(style={'fontFamily': 'monospace', 'textAlign': 'center'}, children=[
+        html.Div(f"{last_close + (step * 2):.{dec}f} (Venda) 🔴", style={'color': '#ef5350'}),
+        html.Div(f"{last_close + step:.{dec}f} (Venda) 🔴", style={'color': '#ef5350'}),
+        html.Div("--- SPREAD DINÂMICO ---", style={'color': '#848e9c', 'fontSize': '10px'}),
+        html.Div(f"🟢 {last_close - step:.{dec}f} (Compra)", style={'color': '#26a69a'}),
+        html.Div(f"🟢 {last_close - (step * 2):.{dec}f} (Compra)", style={'color': '#26a69a'}),
+    ])
+    
+    return fig, grid_layout, book_layout, excel_msg, alerta_texto, alerta_estilo, audio_src, txt_saldo_formatado, txt_carteira_formatado
+
+@app.callback(
+    Output('stocks-marquee', 'children'),
+    [Input('interval-stocks', 'n_intervals')]
+)
+def update_stocks_marquee(n):
+    elementos_b3 = []
+    try:
+        dados_b3 = yf.download(tickers=ACOES_TICKER_RODAPE, period='2d', interval='1d', progress=False)
+        if 'Close' in dados_b3:
+            for tick in ACOES_TICKER_RODAPE:
+                try:
+                    p_atual = float(dados_b3['Close'][tick].iloc[-1])
+                    p_anterior = float(dados_b3['Close'][tick].iloc[-2])
+                    variacao = ((p_atual - p_anterior) / p_anterior) * 100
+                    
+                    seta, cor_txt = ("▲", "#00875a") if variacao >= 0 else ("▼", "#de350b")
+                    nome_limpo = tick.replace(".SA", "")
+                    
+                    elementos_b3.append(html.Span(
+                        f" {nome_limpo}: R$ {p_atual:.2f} ({seta} {variacao:+.2f}%) • ",
+                        style={'color': cor_txt, 'marginRight': '25px', 'fontWeight': 'bold'}
+                    ))
+                except:
+                    continue
+    except:
+        pass
+
+    if not elementos_b3:
+        return [html.Span("Carregando cotações B3... | ", style={'color': '#555'})]
+        
+    return elementos_b3 * 2
+
+@app.callback(
+    Output('news-marquee', 'children'),
+    [Input('interval-news', 'n_intervals')]
+)
+def update_marquee_ticker(n):
+    elementos = []
+    moedas = {'💵 USD/BRL': 'USDBRL=X', '💶 EUR/BRL': 'EURBRL=X', '💷 GBP/BRL': 'GBPBRL=X', '💴 JPY/BRL': 'JPYBRL=X',
+        '🇦🇷 ARS/BRL': 'ARSBRL=X'}
+    
+    for nome, ticker in moedas.items():
+        try:
+            dados = yf.download(tickers=ticker, period='2d', interval='1d', progress=False)
+            if isinstance(dados.columns, pd.MultiIndex):
+                dados.columns = dados.columns.get_level_values(0)
+            pa = float(dados['Close'].iloc[-1])
+            pant = float(dados['Close'].iloc[-2])
+            v = ((pa - pant) / pant) * 100
+            cor = '🟢' if v >= 0 else '🔴'
+            elementos.append(html.Span(f" {nome}: {pa:.4f} ({cor} {v:+.2f}%) |", style={'marginRight': '30px', 'fontWeight': 'bold'}))
+        except:
+            continue
+            
+    indices_noticias = ["^BVSP", "AAPL", "MSFT"]
+    elementos.append(html.Span(" 🔥 ECONOMIA GLOBAL: ", style={'color': '#ff9800', 'fontWeight': 'bold'}))
+    
+    for idx in indices_noticias:
+        try:
+            tk = yf.Ticker(idx)
+            if tk.news:
+                for f in tk.news[:6]:
+                    titulo = f.get('title') or f.get('content', {}).get('title', '')
+                    fonte = f.get('publisher') or f.get('content', {}).get('provider', {}).get('displayName', 'Bolsa')
+                    if titulo and len(titulo) > 10:
+                        elementos.append(html.Span(f" 📰 [{fonte}] {titulo} • ", style={'marginRight': '40px'}))
+        except:
+            continue
+            
+    return elementos * 2
+
+if __name__ == '__main__':
+    app.run(debug=True, host='127.0.0.1', port=8050)

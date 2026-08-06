@@ -1,0 +1,5 @@
+./sobe_monitor.sh: 2: source: not found
+Traceback (most recent call last):
+  File "/home/genesis/Prg/Broker/terminal_trader/monitor_bolsa.py", line 14, in <module>
+    import dash
+ModuleNotFoundError: No module named 'dash'

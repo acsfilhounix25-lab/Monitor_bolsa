@@ -1,0 +1,1387 @@
+{
+  "saldo": 4.606667518615723,
+  "carteira": {
+    "BABA": {
+      "qty": 100,
+      "cost_basis": 12670.999908447266,
+      "avg_cost": 126.70999908447266,
+      "stop_loss_pct": 2,
+      "stop_loss": 124.29340179443359
+    },
+    "PETR4": {
+      "qty": 100,
+      "cost_basis": 4225.99983215332,
+      "avg_cost": 42.2599983215332,
+      "stop_loss": 40.04250144958496,
+      "stop_loss_pct": 5
+    },
+    "VALE3": {
+      "qty": 100,
+      "cost_basis": 4224.00016784668,
+      "avg_cost": 42.2400016784668,
+      "stop_loss": 72.26649971008301,
+      "stop_loss_pct": 5
+    },
+    "GGBR4": {
+      "qty": 100,
+      "cost_basis": 2586.0000610351562,
+      "avg_cost": 25.860000610351562,
+      "stop_loss": 24.357999420166013,
+      "stop_loss_pct": 5
+    },
+    "AAPL": {
+      "qty": 100,
+      "cost_basis": 31550,
+      "avg_cost": 315.5,
+      "stop_loss": 297.5043807983398,
+      "stop_loss_pct": 5
+    },
+    "MSFT": {
+      "qty": 100,
+      "cost_basis": 49672.00012207031,
+      "avg_cost": 496.7200012207031,
+      "stop_loss": 469.69901275634766,
+      "stop_loss_pct": 5
+    },
+    "TSLA": {
+      "qty": 100,
+      "cost_basis": 31957.998657226562,
+      "avg_cost": 319.5799865722656,
+      "stop_loss": 304.9595092773437,
+      "stop_loss_pct": 5
+    },
+    "SPCE": {
+      "qty": 100,
+      "cost_basis": 292.8600072860718,
+      "avg_cost": 2.9286000728607178,
+      "stop_loss": 2.845249891281128,
+      "stop_loss_pct": 5
+    },
+    "USDBRL=X": {
+      "qty": 100,
+      "cost_basis": 509.80000495910645,
+      "avg_cost": 5.0980000495910645,
+      "stop_loss": 4.840914797782898,
+      "stop_loss_pct": 5
+    },
+    "CL=F": {
+      "qty": 194,
+      "cost_basis": 14750.169784545898,
+      "avg_cost": 76.03180301312318,
+      "stop_loss": 72.2,
+      "stop_loss_pct": 5
+    },
+    "BZ=F": {
+      "qty": 100,
+      "cost_basis": 8076.000213623047,
+      "avg_cost": 80.76000213623047,
+      "stop_loss": 76.70299797058105,
+      "stop_loss_pct": 5
+    },
+    "BBDC4": {
+      "qty": 3,
+      "cost_basis": 53.37000274658203,
+      "avg_cost": 17.790000915527344,
+      "stop_loss": 16.786500072479246,
+      "stop_loss_pct": 5.0
+    }
+  },
+  "historico": [
+    {
+      "Timestamp": "2026-07-11 02:40:21",
+      "Ativo": "AAPL",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 315.32000732421875,
+      "Valor Total": 31532.000732421875,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-11 02:41:18",
+      "Ativo": "MSFT",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 315.32000732421875,
+      "Valor Total": 31532.000732421875,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-11 02:43:15",
+      "Ativo": "ETH-USD",
+      "Tipo": "COMPRA",
+      "Quantidade": 1000,
+      "Preço": 1797.010009765625,
+      "Valor Total": 1797010.009765625,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-11 02:54:50",
+      "Ativo": "USDBRL=X",
+      "Tipo": "COMPRA",
+      "Quantidade": 10000,
+      "Preço": 5.107500076293945,
+      "Valor Total": 51075.00076293945,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:33:57",
+      "Ativo": "ETH-USD",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 1000,
+      "Preço": 1864.219970703125,
+      "Valor Total": 1864219.970703125,
+      "PL": 67209.9609375
+    },
+    {
+      "Timestamp": "2026-07-14 23:35:20",
+      "Ativo": "AAPL",
+      "Tipo": "VENDA",
+      "Quantidade": 100,
+      "Preço": 314.8599853515625,
+      "Valor Total": 31485.99853515625,
+      "PL": -46.002197265625
+    },
+    {
+      "Timestamp": "2026-07-14 23:35:53",
+      "Ativo": "VALE3.SA",
+      "Tipo": "VENDA",
+      "Quantidade": 115,
+      "Preço": 74.01000213623047,
+      "Valor Total": 8511.150245666504,
+      "PL": 3549.650192260742
+    },
+    {
+      "Timestamp": "2026-07-14 23:36:08",
+      "Ativo": "GGBR4.SA",
+      "Tipo": "VENDA",
+      "Quantidade": 50,
+      "Preço": 23.31999969482422,
+      "Valor Total": 1165.999984741211,
+      "PL": 126.99995040893555
+    },
+    {
+      "Timestamp": "2026-07-14 23:37:28",
+      "Ativo": "MSFT",
+      "Tipo": "VENDA",
+      "Quantidade": 100,
+      "Preço": 384.92999267578125,
+      "Valor Total": 38492.999267578125,
+      "PL": 6960.99853515625
+    },
+    {
+      "Timestamp": "2026-07-14 23:37:51",
+      "Ativo": "USDBRL=X",
+      "Tipo": "VENDA",
+      "Quantidade": 10000,
+      "Preço": 5.147900104522705,
+      "Valor Total": 51479.00104522705,
+      "PL": 404.00028228759766
+    },
+    {
+      "Timestamp": "2026-07-14 23:50:22",
+      "Ativo": "PETR4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 40.65999984741211,
+      "Valor Total": 4065.999984741211,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:50:28",
+      "Ativo": "VALE3.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 40.65999984741211,
+      "Valor Total": 4065.999984741211,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:51:42",
+      "Ativo": "SANB11.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 27.34000015258789,
+      "Valor Total": 2734.000015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:51:52",
+      "Ativo": "ITUB4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 43.630001068115234,
+      "Valor Total": 4363.000106811523,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:52:05",
+      "Ativo": "GGBR4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 23.31999969482422,
+      "Valor Total": 2331.999969482422,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:52:25",
+      "Ativo": "AAPL",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 314.8599853515625,
+      "Valor Total": 31485.99853515625,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:52:33",
+      "Ativo": "TSLA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 314.8599853515625,
+      "Valor Total": 31485.99853515625,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:52:42",
+      "Ativo": "AMZN",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 247.49000549316406,
+      "Valor Total": 24749.000549316406,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:52:49",
+      "Ativo": "USDBRL=X",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 5.147900104522705,
+      "Valor Total": 514.7900104522705,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:53:04",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 80.19999694824219,
+      "Valor Total": 8019.999694824219,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:53:11",
+      "Ativo": "BZ=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 85.9000015258789,
+      "Valor Total": 8590.00015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:53:26",
+      "Ativo": "SPCX",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 136.0800018310547,
+      "Valor Total": 13608.000183105469,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:53:35",
+      "Ativo": "ABEV3.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 136.0800018310547,
+      "Valor Total": 13608.000183105469,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-14 23:55:34",
+      "Ativo": "BBD",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 3.630000114440918,
+      "Valor Total": 363.0000114440918,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-21 22:24:15",
+      "Ativo": "ABEV3.SA",
+      "Tipo": "VENDA",
+      "Quantidade": 100,
+      "Preço": 15.800000190734863,
+      "Valor Total": 1580.0000190734863,
+      "PL": -12028.000164031982
+    },
+    {
+      "Timestamp": "2026-07-21 22:25:00",
+      "Ativo": "GM",
+      "Tipo": "COMPRA",
+      "Quantidade": 10,
+      "Preço": 79.5199966430664,
+      "Valor Total": 795.1999664306641,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-22 16:00:06",
+      "Ativo": "SPCX",
+      "Tipo": "VENDA",
+      "Quantidade": 100,
+      "Preço": 116.63999938964844,
+      "Valor Total": 11663.999938964844,
+      "PL": -1944.000244140625
+    },
+    {
+      "Timestamp": "2026-07-30 16:41:16",
+      "Ativo": "TSLA",
+      "Tipo": "COMPRA",
+      "Quantidade": 10,
+      "Preço": 310.44000244140625,
+      "Valor Total": 3104.4000244140625,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-30 16:50:58",
+      "Ativo": "ITUB4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 42.7400016784668,
+      "Valor Total": 4274.00016784668,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-07-30 16:50:58",
+      "Ativo": "ITUB4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 42.7400016784668,
+      "Valor Total": 4274.00016784668,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-04 15:20:17",
+      "Ativo": "ITUB4.SA",
+      "Tipo": "STOP LOSS",
+      "Quantidade": 300,
+      "Preço": 42.27000045776367,
+      "Valor Total": 12681.000137329102,
+      "PL": -230.00030517578196
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "PETR4.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 42.2599983215332,
+      "Valor Total": 4225.99983215332,
+      "PL": 159.99984741210938
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "VALE3.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 76.05000305175781,
+      "Valor Total": 7605.000305175781,
+      "PL": 3539.0003204345703
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "SANB11.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 29.780000686645508,
+      "Valor Total": 2978.000068664551,
+      "PL": 244.00005340576172
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "GGBR4.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 25.700000762939453,
+      "Valor Total": 2570.0000762939453,
+      "PL": 238.00010681152344
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "AAPL",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 315.1199951171875,
+      "Valor Total": 31511.99951171875,
+      "PL": 26.0009765625
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "TSLA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 110,
+      "Preço": 316.7900085449219,
+      "Valor Total": 34846.900939941406,
+      "PL": 256.5023803710915
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "AMZN",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 273.80999755859375,
+      "Valor Total": 27380.999755859375,
+      "PL": 2631.9992065429688
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "USDBRL=X",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 5.1020002365112305,
+      "Valor Total": 510.20002365112305,
+      "PL": -4.589986801147461
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "CL=F",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 76.22000122070312,
+      "Valor Total": 7622.0001220703125,
+      "PL": -397.99957275390625
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "BZ=F",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 80.91000366210938,
+      "Valor Total": 8091.0003662109375,
+      "PL": -498.9997863769531
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "BBD",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 3.4749999046325684,
+      "Valor Total": 347.49999046325684,
+      "PL": -15.500020980834961
+    },
+    {
+      "Timestamp": "2026-08-06 10:33:45",
+      "Ativo": "GM",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 10,
+      "Preço": 88.96499633789062,
+      "Valor Total": 889.6499633789062,
+      "PL": 94.44999694824219
+    },
+    {
+      "Timestamp": "2026-08-06 10:35:07",
+      "Ativo": "PETR4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 42.29999923706055,
+      "Valor Total": 4229.999923706055,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:35:22",
+      "Ativo": "WEGE3.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 48.72999954223633,
+      "Valor Total": 4872.999954223633,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:35:43",
+      "Ativo": "GGBR4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 25.729999542236328,
+      "Valor Total": 2572.999954223633,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:36:07",
+      "Ativo": "AAPL",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 314.32000732421875,
+      "Valor Total": 31432.000732421875,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:36:16",
+      "Ativo": "MSFT",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 492.5050048828125,
+      "Valor Total": 49250.50048828125,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:36:29",
+      "Ativo": "AMZN",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 274.5249938964844,
+      "Valor Total": 27452.499389648438,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:36:40",
+      "Ativo": "SPCE",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 2.9049999713897705,
+      "Valor Total": 290.49999713897705,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:36:52",
+      "Ativo": "BABA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 2.9049999713897705,
+      "Valor Total": 290.49999713897705,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:37:39",
+      "Ativo": "7203.T",
+      "Tipo": "COMPRA",
+      "Quantidade": 5,
+      "Preço": 2983.5,
+      "Valor Total": 14917.5,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:38:08",
+      "Ativo": "USDBRL=X",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 5.098999977111816,
+      "Valor Total": 5.098999977111816,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:38:21",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.20999908447266,
+      "Valor Total": 76.20999908447266,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:38:23",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.20999908447266,
+      "Valor Total": 76.20999908447266,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:38:26",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.20999908447266,
+      "Valor Total": 76.20999908447266,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:38:34",
+      "Ativo": "BZ=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 80.80999755859375,
+      "Valor Total": 80.80999755859375,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:38:36",
+      "Ativo": "BZ=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 80.80999755859375,
+      "Valor Total": 80.80999755859375,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:38:47",
+      "Ativo": "BZ=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 3,
+      "Preço": 80.80999755859375,
+      "Valor Total": 242.42999267578125,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:39:00",
+      "Ativo": "BZ=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 50,
+      "Preço": 80.80999755859375,
+      "Valor Total": 4040.4998779296875,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:39:26",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:39:31",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:39:34",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:39:40",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:39:44",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:39:47",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:39:55",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:02",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:08",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:15",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:18",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.1500015258789,
+      "Valor Total": 76.1500015258789,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:27",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 3,
+      "Preço": 76.1500015258789,
+      "Valor Total": 228.45000457763672,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:32",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 3,
+      "Preço": 76.20999908447266,
+      "Valor Total": 228.62999725341797,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:42",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 2,
+      "Preço": 76.20999908447266,
+      "Valor Total": 152.4199981689453,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:46",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 2,
+      "Preço": 76.20999908447266,
+      "Valor Total": 152.4199981689453,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:54",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 2,
+      "Preço": 76.20999908447266,
+      "Valor Total": 152.4199981689453,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:40:58",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 2,
+      "Preço": 76.20999908447266,
+      "Valor Total": 152.4199981689453,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:41:06",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 2,
+      "Preço": 76.20999908447266,
+      "Valor Total": 152.4199981689453,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "PETR4.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 42.279998779296875,
+      "Valor Total": 4227.9998779296875,
+      "PL": -2.0000457763671875
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "WEGE3.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 48.599998474121094,
+      "Valor Total": 4859.999847412109,
+      "PL": -13.000106811523438
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "GGBR4.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 25.709999084472656,
+      "Valor Total": 2570.9999084472656,
+      "PL": -2.0000457763671875
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "AAPL",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 314.0799865722656,
+      "Valor Total": 31407.998657226562,
+      "PL": -24.0020751953125
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "MSFT",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 493.1600036621094,
+      "Valor Total": 49316.00036621094,
+      "PL": 65.4998779296875
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "AMZN",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 274.25,
+      "Valor Total": 27425,
+      "PL": -27.4993896484375
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "SPCE",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 2.932300090789795,
+      "Valor Total": 293.2300090789795,
+      "PL": 2.7300119400024414
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "BABA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 126.943603515625,
+      "Valor Total": 12694.3603515625,
+      "PL": 12403.860354423523
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "7203.T",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 5,
+      "Preço": 2983.5,
+      "Valor Total": 14917.5,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "USDBRL=X",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 1,
+      "Preço": 5.097700119018555,
+      "Valor Total": 5.097700119018555,
+      "PL": -0.0012998580932617188
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "CL=F",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 30,
+      "Preço": 76.19000244140625,
+      "Valor Total": 2285.7000732421875,
+      "PL": 0.2400665283204262
+    },
+    {
+      "Timestamp": "2026-08-06 10:42:10",
+      "Ativo": "BZ=F",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 55,
+      "Preço": 80.81999969482422,
+      "Valor Total": 4445.099983215332,
+      "PL": 0.5501174926757812
+    },
+    {
+      "Timestamp": "2026-08-06 10:45:22",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 76.1500015258789,
+      "Valor Total": 7615.000152587891,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:45:38",
+      "Ativo": "BZ=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 80.79000091552734,
+      "Valor Total": 8079.000091552734,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:46:01",
+      "Ativo": "USDBRL=X",
+      "Tipo": "COMPRA",
+      "Quantidade": 20,
+      "Preço": 5.098599910736084,
+      "Valor Total": 101.97199821472168,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:46:10",
+      "Ativo": "ETH-USD",
+      "Tipo": "COMPRA",
+      "Quantidade": 20,
+      "Preço": 1903.81005859375,
+      "Valor Total": 38076.201171875,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:46:59",
+      "Ativo": "PETR4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 50,
+      "Preço": 42.11000061035156,
+      "Valor Total": 2105.500030517578,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:47:05",
+      "Ativo": "VALE3.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 50,
+      "Preço": 76.1500015258789,
+      "Valor Total": 3807.5000762939453,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:47:20",
+      "Ativo": "WEGE3.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 50,
+      "Preço": 48.709999084472656,
+      "Valor Total": 2435.499954223633,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:47:32",
+      "Ativo": "AAPL",
+      "Tipo": "COMPRA",
+      "Quantidade": 50,
+      "Preço": 48.709999084472656,
+      "Valor Total": 2435.499954223633,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:47:42",
+      "Ativo": "MSFT",
+      "Tipo": "COMPRA",
+      "Quantidade": 50,
+      "Preço": 315.6499938964844,
+      "Valor Total": 15782.499694824219,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:48:03",
+      "Ativo": "AMZN",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 273.6499938964844,
+      "Valor Total": 27364.999389648438,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:48:11",
+      "Ativo": "NFLX",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 74.05000305175781,
+      "Valor Total": 7405.000305175781,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:48:18",
+      "Ativo": "ACN",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 164.6750030517578,
+      "Valor Total": 16467.50030517578,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:48:27",
+      "Ativo": "BBD",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 164.6750030517578,
+      "Valor Total": 16467.50030517578,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:48:42",
+      "Ativo": "BBD",
+      "Tipo": "STOP LOSS",
+      "Quantidade": 100,
+      "Preço": 3.430000066757202,
+      "Valor Total": 343.0000066757202,
+      "PL": -16124.500298500061
+    },
+    {
+      "Timestamp": "2026-08-06 10:49:35",
+      "Ativo": "BABA",
+      "Tipo": "COMPRA",
+      "Quantidade": 50,
+      "Preço": 126.34500122070312,
+      "Valor Total": 6317.250061035156,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:49:47",
+      "Ativo": "BABA",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 126.34500122070312,
+      "Valor Total": 126.34500122070312,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:49:49",
+      "Ativo": "BABA",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 126.34500122070312,
+      "Valor Total": 126.34500122070312,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "CL=F",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 76.23999786376953,
+      "Valor Total": 7623.999786376953,
+      "PL": 8.9996337890625
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "BZ=F",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 80.83999633789062,
+      "Valor Total": 8083.9996337890625,
+      "PL": 4.999542236328125
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "USDBRL=X",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 20,
+      "Preço": 5.098899841308594,
+      "Valor Total": 101.97799682617188,
+      "PL": 0.0059986114501953125
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "ETH-USD",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 20,
+      "Preço": 1904.06005859375,
+      "Valor Total": 38081.201171875,
+      "PL": 5
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "PETR4.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 50,
+      "Preço": 42.2400016784668,
+      "Valor Total": 2112.00008392334,
+      "PL": 6.500053405761719
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "VALE3.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 50,
+      "Preço": 76.29000091552734,
+      "Valor Total": 3814.500045776367,
+      "PL": 6.999969482421875
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "WEGE3.SA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 50,
+      "Preço": 48.709999084472656,
+      "Valor Total": 2435.499954223633,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "AAPL",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 50,
+      "Preço": 315.4800109863281,
+      "Valor Total": 15774.000549316406,
+      "PL": 13338.500595092773
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "MSFT",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 50,
+      "Preço": 493.6700134277344,
+      "Valor Total": 24683.50067138672,
+      "PL": 8901.0009765625
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "AMZN",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 273.4549865722656,
+      "Valor Total": 27345.498657226562,
+      "PL": -19.500732421875
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "NFLX",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 73.91500091552734,
+      "Valor Total": 7391.500091552734,
+      "PL": -13.500213623046875
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "ACN",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 100,
+      "Preço": 164.5,
+      "Valor Total": 16450,
+      "PL": -17.50030517578125
+    },
+    {
+      "Timestamp": "2026-08-06 10:50:31",
+      "Ativo": "BABA",
+      "Tipo": "VENDA TUDO",
+      "Quantidade": 52,
+      "Preço": 126.375,
+      "Valor Total": 6571.5,
+      "PL": 1.5599365234375
+    },
+    {
+      "Timestamp": "2026-08-06 10:52:34",
+      "Ativo": "BABA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 126.70999908447266,
+      "Valor Total": 12670.999908447266,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:52:53",
+      "Ativo": "PETR4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 42.2599983215332,
+      "Valor Total": 4225.99983215332,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:53:07",
+      "Ativo": "VALE3.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 42.2400016784668,
+      "Valor Total": 4224.00016784668,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:53:23",
+      "Ativo": "GGBR4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 25.860000610351562,
+      "Valor Total": 2586.0000610351562,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:53:40",
+      "Ativo": "AAPL",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 315.5,
+      "Valor Total": 31550,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:53:55",
+      "Ativo": "MSFT",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 496.7200012207031,
+      "Valor Total": 49672.00012207031,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:54:08",
+      "Ativo": "TSLA",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 319.5799865722656,
+      "Valor Total": 31957.998657226562,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:54:21",
+      "Ativo": "SPCE",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 2.9286000728607178,
+      "Valor Total": 292.8600072860718,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:54:38",
+      "Ativo": "USDBRL=X",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 5.0980000495910645,
+      "Valor Total": 509.80000495910645,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:54:51",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 76.02999877929688,
+      "Valor Total": 7602.9998779296875,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:54:57",
+      "Ativo": "BZ=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 100,
+      "Preço": 80.76000213623047,
+      "Valor Total": 8076.000213623047,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:55:13",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 5,
+      "Preço": 76.02999877929688,
+      "Valor Total": 380.1499938964844,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:55:15",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 5,
+      "Preço": 76.02999877929688,
+      "Valor Total": 380.1499938964844,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:55:18",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 5,
+      "Preço": 76.02999877929688,
+      "Valor Total": 380.1499938964844,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:55:27",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 50,
+      "Preço": 76.02999877929688,
+      "Valor Total": 3801.4999389648438,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:55:42",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 20,
+      "Preço": 76.02999877929688,
+      "Valor Total": 1520.5999755859375,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:55:51",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.02999877929688,
+      "Valor Total": 76.02999877929688,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:55:53",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.02999877929688,
+      "Valor Total": 76.02999877929688,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:55:56",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.08000183105469,
+      "Valor Total": 76.08000183105469,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:56:19",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 5,
+      "Preço": 76.08000183105469,
+      "Valor Total": 380.40000915527344,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:56:26",
+      "Ativo": "CL=F",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 76.08000183105469,
+      "Valor Total": 76.08000183105469,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:57:56",
+      "Ativo": "BBDC4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 17.790000915527344,
+      "Valor Total": 17.790000915527344,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:57:59",
+      "Ativo": "BBDC4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 17.790000915527344,
+      "Valor Total": 17.790000915527344,
+      "PL": 0
+    },
+    {
+      "Timestamp": "2026-08-06 10:58:02",
+      "Ativo": "BBDC4.SA",
+      "Tipo": "COMPRA",
+      "Quantidade": 1,
+      "Preço": 17.790000915527344,
+      "Valor Total": 17.790000915527344,
+      "PL": 0
+    }
+  ]
+}

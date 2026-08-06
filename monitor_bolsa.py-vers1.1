@@ -1,0 +1,180 @@
+import dash
+from dash import dcc, html
+from dash.dependencies import Input, Output
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+import yfinance as yf
+import pandas as pd
+
+# Inicializa o app Dash com as novas convenções
+app = dash.Dash(__name__, title="Terminal Trader Pro")
+
+# Lista expandida com B3, Nasdaq, Bitcoin e Moedas Mundiais
+OPCOES_ATIVOS = [
+    # --- AÇÕES B3 (BRASIL) ---
+    {'label': '🇧🇷 PETR4 - Petrobras', 'value': 'PETR4.SA'},
+    {'label': '🇧🇷 VALE3 - Vale', 'value': 'VALE3.SA'},
+    {'label': '🇧🇷 ITUB4 - Itaú Unibanco', 'value': 'ITUB4.SA'},
+    {'label': '🇧🇷 BBDC4 - Bradesco', 'value': 'BBDC4.SA'},
+    {'label': '🇧🇷 MGLU3 - Magazine Luiza', 'value': 'MGLU3.SA'},
+    {'label': '🇧🇷 ^BVSP - Índice Ibovespa', 'value': '^BVSP'},
+    
+    # --- NASDAQ (EUA) ---
+    {'label': '🇺🇸 AAPL - Apple Inc. (Nasdaq)', 'value': 'AAPL'},
+    {'label': '🇺🇸 MSFT - Microsoft Corp. (Nasdaq)', 'value': 'MSFT'},
+    {'label': '🇺🇸 TSLA - Tesla Inc. (Nasdaq)', 'value': 'TSLA'},
+    {'label': '🇺🇸 NVDA - NVIDIA Corp. (Nasdaq)', 'value': 'NVDA'},
+    {'label': '🇺🇸 ^IXIC - Índice Nasdaq Composite', 'value': '^IXIC'},
+    
+    # --- CRIPTOMOEDAS ---
+    {'label': '₿ BTC-USD - Bitcoin / Dólar', 'value': 'BTC-USD'},
+    {'label': '₿ BTC-BRL - Bitcoin / Real', 'value': 'BTC-BRL'},
+    
+    # --- CÂMBIO / MOEDAS (Forex) ---
+    {'label': '💵 USDBRL=X - Dólar / Real', 'value': 'USDBRL=X'},
+    {'label': '💶 EURBRL=X - Euro / Real', 'value': 'EURBRL=X'},
+    {'label': '💷 GBPBRL=X - Libra / Real', 'value': 'GBPBRL=X'},
+    {'label': '💴 JPYBRL=X - Iene / Real', 'value': 'JPYBRL=X'},
+    {'label': '🇪🇺 EURUSD=X - Euro / Dólar', 'value': 'EURUSD=X'}
+]
+
+app.layout = html.Div(style={'backgroundColor': '#131722', 'color': '#d1d4dc', 'fontFamily': 'sans-serif', 'padding': '10px'}, children=[
+    html.H2("TERMINAL MONITOR TRADER GLOBAL", style={'textAlign': 'center', 'color': '#00bcd4', 'margin': '5px'}),
+    
+    html.Div(style={'display': 'flex', 'gap': '20px', 'marginBottom': '15px', 'justifyContent': 'center'}, children=[
+        html.Div([
+            html.Label("Selecione o Ativo Global:", style={'fontWeight': 'bold', 'display': 'block', 'marginBottom': '5px'}),
+            dcc.Dropdown(
+                id='ticker-select',
+                options=OPCOES_ATIVOS,
+                value='PETR4.SA',
+                clearable=False,
+                style={'width': '350px', 'color': '#000'}
+            )
+        ]),
+        html.Div([
+            html.Label("Tempo Gráfico:", style={'fontWeight': 'bold', 'display': 'block', 'marginBottom': '5px'}),
+            dcc.Dropdown(
+                id='period-select',
+                options=[
+                    {'label': '1 Dia (Intraday 1m)', 'value': '1d_1m'},
+                    {'label': '5 Dias (Intraday 5m)', 'value': '5d_5m'},
+                    {'label': '1 Mês (Diário)', 'value': '1mo_1d'},
+                    {'label': '1 Ano (Diário)', 'value': '1y_1d'}
+                ],
+                value='1mo_1d',
+                clearable=False,
+                style={'width': '200px', 'color': '#000'}
+            )
+        ])
+    ]),
+    
+    html.Div(style={'display': 'grid', 'gridTemplateColumns': '3fr 1fr', 'gap': '15px'}, children=[
+        html.Div([
+            dcc.Graph(id='main-chart', style={'height': '68vh'}),
+            dcc.Interval(id='interval-update', interval=15000, n_intervals=0) # Atualiza a cada 15 segundos
+        ]),
+        
+        html.Div(style={'backgroundColor': '#1c2030', 'padding': '15px', 'borderRadius': '5px'}, children=[
+            html.H4("Grade de Cotações", style={'borderBottom': '1px solid #2a2e39', 'paddingBottom': '5px', 'color': '#00bcd4'}),
+            html.Div(id='quote-grid'),
+            
+            html.H4("Livro de Ofertas (Depth)", style={'marginTop': '20px', 'borderBottom': '1px solid #2a2e39', 'paddingBottom': '5px', 'color': '#ff9800'}),
+            html.Div(style={'fontSize': '12px'}, children=[
+                html.Div("COMPRA (Bid) | VENDA (Ask)", style={'fontWeight': 'bold', 'textAlign': 'center', 'marginBottom': '5px'}),
+                html.Div(id='book-simulado')
+            ])
+        ])
+    ])
+])
+
+@app.callback(
+    [Output('main-chart', 'figure'),
+     Output('quote-grid', 'children'),
+     Output('book-simulado', 'children')],
+    [Input('ticker-select', 'value'),
+     Input('period-select', 'value'),
+     Input('interval-update', 'n_intervals')]
+)
+def update_terminal(ticker, period_setting, n):
+    per, inter = period_setting.split('_')
+    
+    try:
+        df = yf.download(tickers=ticker, period=per, interval=inter, progress=False)
+    except Exception:
+        return go.Figure(), "Erro de conexão com o mercado", "Sem dados"
+    
+    if df.empty or len(df) < 2:
+        return go.Figure(), "Aguardando abertura do mercado...", "Sem dados"
+
+    # Limpeza de colunas duplicadas que o yfinance gera às vezes
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = df.columns.get_level_values(0)
+        
+    try:
+        last_close = float(df['Close'].iloc[-1])
+        open_price = float(df['Open'].iloc[0])
+        high_price = float(df['High'].max())
+        low_price = float(df['Low'].min())
+    except Exception:
+        return go.Figure(), "Erro no processamento dos dados", "Sem dados"
+        
+    var_pct = ((last_close - open_price) / open_price) * 100
+    color_var = '#26a69a' if var_pct >= 0 else '#ef5350'
+
+    # Monta gráfico Candlestick + Volume
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.05, row_heights=[0.7, 0.3])
+    
+    fig.add_trace(go.Candlestick(
+        x=df.index, open=df['Open'], high=df['High'], low=df['Low'], close=df['Close'],
+        name='Preço', increasing_line_color='#26a69a', decreasing_line_color='#ef5350',
+        increasing_fillcolor='#26a69a', decreasing_fillcolor='#ef5350'
+    ), row=1, col=1)
+    
+    # Média Móvel de 9 períodos adaptável ao tamanho dos dados
+    df['SMA9'] = df['Close'].rolling(window=min(9, len(df))).mean()
+    fig.add_trace(go.Scatter(x=df.index, y=df['SMA9'], mode='lines', name='MME 9', line=dict(color='#2962ff', width=1.5)), row=1, col=1)
+
+    # Gráfico de barras de Volume (Moedas/Forex podem vir sem volume, o código trata isso)
+    if 'Volume' in df.columns and df['Volume'].sum() > 0:
+        vol_colors = ['#26a69a' if float(df['Close'].iloc[i]) >= float(df['Open'].iloc[i]) else '#ef5350' for i in range(len(df))]
+        fig.add_trace(go.Bar(x=df.index, y=df['Volume'], name='Volume', marker_color=vol_colors, opacity=0.4), row=2, col=1)
+    
+    # Customização do layout estilo Profit/TradingView
+    fig.update_layout(
+        template='plotly_dark',
+        xaxis_rangeslider_visible=False,
+        margin=dict(l=10, r=10, t=10, b=10),
+        paper_bgcolor='#131722',
+        plot_bgcolor='#171b26',
+        yaxis=dict(title="Preço", side="right", gridcolor='#2a2e39'),
+        yaxis2=dict(title="Volume", side="right", gridcolor='#2a2e39'),
+        xaxis=dict(gridcolor='#2a2e39')
+    )
+
+    # Formatação do painel direito dependendo se o ativo é muito barato (casas decimais de moedas)
+    dec = 4 if "X" in ticker else 2
+    
+    grid_layout = html.Div([
+        html.P([html.Strong("Ativo: "), ticker]),
+        html.P([html.Strong("Último Preço: "), f"{last_close:.{dec}f}"]),
+        html.P([html.Strong("Variação: "), html.Span(f"{var_pct:+.2f}%", style={'color': color_var, 'fontWeight': 'bold'})]),
+        html.P([html.Strong("Máxima: "), f"{high_price:.{dec}f}"]),
+        html.P([html.Strong("Mínima: "), f"{low_price:.{dec}f}"])
+    ])
+
+    # Livro de ofertas simulado proporcional ao spread do ativo selecionado
+    step = 0.0001 if "X" in ticker else 0.01
+    book_layout = html.Div(style={'fontFamily': 'monospace', 'textAlign': 'center'}, children=[
+        html.Div(f"{last_close + (step*2):.{dec}f} (Venda 4.5K) 🔴", style={'color': '#ef5350'}),
+        html.Div(f"{last_close + step:.{dec}f} (Venda 2.1K) 🔴", style={'color': '#ef5350'}),
+        html.Div(f"--- SPREAD DINÂMICO ---", style={'color': '#848e9c', 'fontSize': '10px', 'margin': '4px 0'}),
+        html.Div(f"🟢 {last_close - step:.{dec}f} (Compra 1.8K)", style={'color': '#26a69a'}),
+        html.Div(f"🟢 {last_close - (step*2):.{dec}f} (Compra 5.3K)", style={'color': '#26a69a'}),
+    ])
+
+    return fig, grid_layout, book_layout
+
+if __name__ == '__main__':
+    # Usando o comando correto compatível com as versões novas do Dash
+    app.run(debug=True, host='127.0.0.1', port=8050)
