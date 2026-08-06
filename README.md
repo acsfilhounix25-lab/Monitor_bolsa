@@ -18,6 +18,8 @@ cd /home/genesis/Prg/Broker/terminal_trader
 bash deploy_github.sh https://github.com/SEU_USUARIO/monitor-bolsa.git
 ```
 
+Se o push falhar com erro de autenticação, use um Personal Access Token do GitHub em vez da senha normal.
+
 ## Publicar no Render
 
 1. Crie um repositório no GitHub.
