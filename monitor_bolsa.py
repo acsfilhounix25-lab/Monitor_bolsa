@@ -30,8 +30,16 @@ import os
 import re
 import json
 import math
-import investpy
-from investpy import news as investpy_news
+
+try:
+    import investpy
+    from investpy import news as investpy_news
+except Exception as exc:
+    investpy = None
+    investpy_news = None
+    INVESTPY_IMPORT_ERROR = repr(exc)
+else:
+    INVESTPY_IMPORT_ERROR = None
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 YF_CACHE_DIR = os.path.join(BASE_DIR, 'yf_cache')
@@ -1698,6 +1706,8 @@ def fetch_economic_calendar(n, country, high_only):
         importances = ['high'] if 'high' in (high_only or []) else None
         
         try:
+            if investpy_news is None:
+                raise RuntimeError(INVESTPY_IMPORT_ERROR or 'investpy indisponível')
             df = investpy_news.economic_calendar(
                 time_filter='time_only',
                 countries=countries,
@@ -1889,7 +1899,6 @@ def update_mini_stocks_panel(n):
         return html.Div('Erro ao carregar mini stocks.', style={'color': '#ef5350', 'fontSize': '12px'})
 
 if __name__ == '__main__':
-    # O recarregador do modo de desenvolvimento pode deixar o navegador com
-    # referências a chunks antigos (por exemplo, dcc/async-graph.js). Em uso
-    # normal, inicie sem debug para servir uma única versão dos assets.
-    app.run(debug=False, host='127.0.0.1', port=8050)
+    port = int(os.environ.get('PORT', 8050))
+    print(f'Iniciando Monitor Bolsa em http://0.0.0.0:{port}')
+    app.run(debug=False, host='0.0.0.0', port=port)

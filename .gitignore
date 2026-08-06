@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.xlsx
+*.xls
+estado.json
+.vscode/
+.venv/
+venv/
+yf_cache/
+nohup.out

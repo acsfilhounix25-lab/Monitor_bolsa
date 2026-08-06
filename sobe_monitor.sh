@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
+set -e
 
 cd /home/genesis/Prg/Broker/terminal_trader/
-python3 -m venv brok
-source venv/bin/activate
-python3 monitor_bolsa.py
+
+if [ ! -x ./venv/bin/python ]; then
+  python3 -m venv ./venv
+fi
+
+./venv/bin/python -m pip install --upgrade pip >/dev/null 2>&1 || true
+./venv/bin/python -m pip install -r requirements.txt >/dev/null 2>&1 || true
+./venv/bin/python monitor_bolsa.py
 ###############################
 # export OPENAI_API_KEY="sua-chave-de-api-aqui"
