@@ -9,10 +9,24 @@ fi
 
 cd "$(dirname "$0")"
 
-git init
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git init
+fi
 
 git branch -M main
+
 git add .
-git commit -m "Primeiro deploy do projeto"
-git remote add origin "$REPO_URL"
+
+if git diff --cached --quiet; then
+  echo "Nenhuma alteração nova para enviar."
+else
+  git commit -m "Primeiro deploy do projeto"
+fi
+
+if ! git remote get-url origin >/dev/null 2>&1; then
+  git remote add origin "$REPO_URL"
+else
+  git remote set-url origin "$REPO_URL"
+fi
+
 git push -u origin main
