@@ -1,0 +1,19 @@
+
+name: Ubuntu Local AI
+version: 0.0.1
+schema: v1
+
+models:
+  - name: Llama 3 Local
+    provider: ollama
+    model: llama3:latest
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      temperature: 0.2
+      contextLength: 4096
+      maxTokens: 1024
+      keepAlive: 300

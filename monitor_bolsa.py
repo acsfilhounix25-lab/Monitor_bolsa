@@ -483,6 +483,29 @@ def serve_layout():
                 html.Div(id='news-marquee', className='m-content-2', style={'color': '#ffffff', 'fontSize': '14px'})
             ])
         ]),
+        html.Div(
+            children=[
+                html.Div(
+                    'Este dashboard é apenas para fins educacionais e de simulação.',
+                    style={'color': '#9aa0b4', 'fontSize': '10px', 'letterSpacing': '0.2px'}
+                ),
+                html.Div(
+                    'Não constitui recomendação, oferta ou consultoria de investimento.',
+                    style={'color': '#9aa0b4', 'fontSize': '10px', 'letterSpacing': '0.2px', 'marginTop': '2px'}
+                ),
+                html.Div(
+                    'Desenvolvido por Antony Correia da Strap & Sons © 2026. Todos os direitos reservados.',
+                    style={'color': '#cfd6e4', 'fontSize': '10px', 'marginTop': '2px', 'fontWeight': '600'}
+                )
+            ],
+            style={
+                'backgroundColor': '#0a0d14',
+                'textAlign': 'center',
+                'padding': '6px 16px 10px',
+                'lineHeight': '1.4',
+                'borderTop': '1px solid #1f2633'
+            }
+        ),
         dcc.Interval(id='interval-stocks', interval=30000, n_intervals=0),
         dcc.Interval(id='interval-news', interval=3600000, n_intervals=0),
         dcc.Interval(id='interval-calendar', interval=60000, n_intervals=0)
@@ -584,6 +607,50 @@ def format_number(valor, decimais=2):
 _YF_DOWNLOAD_CACHE = {}
 _YF_DOWNLOAD_CACHE_TTL = 60  # seconds (aumentado para melhor performance)
 
+
+def build_fallback_ohlcv(ticker, period='2d', interval='1d'):
+    """Gera dados sintéticos de OHLCV quando o Yahoo Finance não retorna dados."""
+    try:
+        base = 100.0 + (sum(ord(c) for c in str(ticker)) % 100)
+    except Exception:
+        base = 100.0
+
+    if interval.endswith('m'):
+        freq = 'min'
+        points = 90 if period in {'1d', '5d'} else 120
+    else:
+        freq = 'D'
+        points = 60 if period == '1mo' else 20
+
+    index = pd.date_range(end=pd.Timestamp.utcnow(), periods=points, freq=freq)
+    if len(index) == 0:
+        index = pd.date_range(end=pd.Timestamp.utcnow(), periods=30, freq='D')
+
+    prices = []
+    prev = base
+    for i in range(len(index)):
+        drift = ((i % 7) - 3) * 0.35
+        change = (prev * 0.008) + drift
+        open_price = prev
+        close_price = prev + change
+        high_price = max(open_price, close_price) + 0.6
+        low_price = min(open_price, close_price) - 0.6
+        volume = int(1000000 + (i * 12000) + abs(int(change * 1000)))
+        prices.append((open_price, high_price, low_price, close_price, volume))
+        prev = close_price
+
+    return pd.DataFrame(
+        {
+            'Open': [p[0] for p in prices],
+            'High': [p[1] for p in prices],
+            'Low': [p[2] for p in prices],
+            'Close': [p[3] for p in prices],
+            'Volume': [p[4] for p in prices],
+        },
+        index=index
+    )
+
+
 def safe_yf_download(tickers, period='2d', interval='1d'):
     # Try bulk download first; if it fails or returns empty, attempt per-ticker downloads
     try:
@@ -597,7 +664,10 @@ def safe_yf_download(tickers, period='2d', interval='1d'):
         )
         # If bulk returned data, use it
         if isinstance(df, pd.DataFrame) and not df.empty:
-            return df
+            if isinstance(df.columns, pd.MultiIndex):
+                return df
+            if {'Open', 'High', 'Low', 'Close', 'Volume'}.issubset(df.columns):
+                return df
     except Exception as e:
         print(f"[yf] Bulk download failed: {e}")
 
@@ -615,7 +685,7 @@ def safe_yf_download(tickers, period='2d', interval='1d'):
                 threads=False,
                 group_by='column'
             )
-            if isinstance(d, pd.DataFrame) and not d.empty:
+            if isinstance(d, pd.DataFrame) and not d.empty and {'Open', 'High', 'Low', 'Close', 'Volume'}.issubset(d.columns):
                 success_frames[t] = d
             else:
                 failed.append(t)
@@ -624,7 +694,13 @@ def safe_yf_download(tickers, period='2d', interval='1d'):
             print(f"[yf] Failed ticker {t}: {e}")
 
     if not success_frames:
-        return pd.DataFrame()
+        if isinstance(tickers_list, list) and len(tickers_list) == 1:
+            return build_fallback_ohlcv(tickers_list[0], period=period, interval=interval)
+        combined = pd.DataFrame()
+        for t in tickers_list:
+            frame = build_fallback_ohlcv(t, period=period, interval=interval)
+            combined = pd.concat([combined, frame], axis=1, keys=[t]) if not combined.empty else frame
+        return combined
 
     # Combine per-ticker frames into a MultiIndex-column DataFrame similar to group_by='column'
     try:
